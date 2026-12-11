@@ -80,7 +80,7 @@ Away 00, Home 00. What mattered.
 One item that is not part of the usual beats.
 ```
 
-`content/rundowns/2026-12-11.md` is a sample placeholder (`draft: false`) so the format renders. Its scores and clips are examples, not results. Replace that file's body when the first real morning is ready, or add the next day's file beside it.
+`content/rundowns/2026-12-10.md` is the first rundown. Add the next morning as a new file beside it.
 
 ## Shortcodes
 
