@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Summary }}<p class="dek">{{ . }}</p>{{ end }}
+  </header>
+  {{ $rundowns := .RegularPages.ByDate.Reverse }}
+  {{ if $rundowns }}
+    <ul class="rundown-list">
+      {{ range $rundowns }}
+        <li>
+          {{ partial "date.html" .Date }}
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with .Summary }}<span class="item-summary">{{ . }}</span>{{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p>No rundowns yet.</p>
+  {{ end }}
+{{ end }}

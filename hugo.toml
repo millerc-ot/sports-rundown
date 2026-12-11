@@ -1,0 +1,28 @@
+# Project site: https://millerc-ot.github.io/sports-rundown/
+# The /sports-rundown/ path has to stay in baseURL or CSS and links break.
+baseURL = "https://millerc-ot.github.io/sports-rundown/"
+locale = "en-us"
+title = "Sports Rundown"
+timeZone = "America/New_York"
+
+# A post dated today should still publish if Actions runs before that
+# calendar date has started in UTC.
+buildFuture = true
+
+disableKinds = ["taxonomy", "term"]
+
+[permalinks]
+  rundowns = "/rundowns/:filename/"
+
+[params]
+  tagline = "Daily morning briefing"
+  description = "A daily morning sports rundown."
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"

@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <article class="rundown">
+    <header class="page-header">
+      <p class="meta">{{ partial "date.html" .Date }}</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Summary }}<p class="dek">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    {{/* NextInSection is the newer page; PrevInSection is the older page. */}}
+    {{ $newer := .NextInSection }}
+    {{ $older := .PrevInSection }}
+    {{ if or $newer $older }}
+      <nav class="pager" aria-label="Adjacent rundowns">
+        {{ with $newer }}
+          <a class="newer" href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>
+        {{ end }}
+        {{ with $older }}
+          <a class="older" href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>
+        {{ end }}
+      </nav>
+    {{ end }}
+  </article>
+{{ end }}

@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="wrap">
+    {{ if .IsHome }}
+      <h1 class="site-title"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></h1>
+    {{ else }}
+      <p class="site-title"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></p>
+    {{ end }}
+    {{ with site.Params.tagline }}<p class="site-tagline">{{ . }}</p>{{ end }}
+  </div>
+</header>

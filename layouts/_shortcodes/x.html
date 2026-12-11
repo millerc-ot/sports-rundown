@@ -1,0 +1,15 @@
+{{- $raw := .Get "url" | default (.Get 0) | strings.TrimSpace -}}
+{{- if not $raw -}}
+  {{- errorf "%s: x shortcode needs a post URL." .Position -}}
+{{- else if not (findRE `^https://(?:(?:www|mobile)\.)?(?:x|twitter)\.com/[A-Za-z0-9_]+/status/[0-9]+` $raw) -}}
+  {{- errorf "%s: x shortcode expects an X or Twitter post URL (https://x.com/name/status/123), got %q." .Position $raw -}}
+{{- else -}}
+<figure class="clip">
+  <blockquote class="twitter-tweet">
+    <a href="{{ $raw }}">Post on X</a>
+  </blockquote>
+  {{- with .Get "caption" }}
+    <figcaption class="clip-caption">{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- end -}}

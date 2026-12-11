@@ -1,0 +1,16 @@
+{{/* widgets.js loads only on pages that use the x shortcode. data-theme is set from the device color scheme before the widget script runs. */}}
+{{ if .HasShortcode "x" }}
+  <script>
+    (function () {
+      var theme = "light";
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        theme = "dark";
+      }
+      var posts = document.querySelectorAll("blockquote.twitter-tweet");
+      for (var i = 0; i < posts.length; i++) {
+        posts[i].setAttribute("data-theme", theme);
+      }
+    })();
+  </script>
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+{{ end }}

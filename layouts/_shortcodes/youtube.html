@@ -1,0 +1,37 @@
+{{- $raw := "" -}}
+{{- with .Get "id" }}{{ $raw = . }}{{ end -}}
+{{- if not $raw }}{{ with .Get "url" }}{{ $raw = . }}{{ end }}{{ end -}}
+{{- if not $raw }}{{ with .Get 0 }}{{ $raw = . }}{{ end }}{{ end -}}
+{{- $raw = strings.TrimSpace $raw -}}
+{{- if not $raw -}}
+  {{- errorf "%s: youtube shortcode needs a video ID or URL." .Position -}}
+{{- else -}}
+  {{- $id := "" -}}
+  {{- if findRE `^[A-Za-z0-9_-]{11}$` $raw -}}
+    {{- $id = $raw -}}
+  {{- else -}}
+    {{- $match := findRESubmatch `(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:embed/|shorts/|live/|v/)|[?&]v=)([A-Za-z0-9_-]{11})` $raw 1 -}}
+    {{- with $match -}}
+      {{- $id = index (index . 0) 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $id -}}
+    {{- errorf "%s: youtube shortcode could not find a video ID in %q. Pass an 11-character ID or a youtube.com / youtu.be URL." .Position $raw -}}
+  {{- else -}}
+    {{- $short := findRE `/shorts/` $raw -}}
+<figure class="clip">
+  <div class="clip-frame{{ if $short }} is-short{{ end }}">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/{{ $id }}"
+      title="YouTube video"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+  {{- with .Get "caption" }}
+    <figcaption class="clip-caption">{{ . }}</figcaption>
+  {{- end }}
+</figure>
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,31 @@
+{{ define "main" }}
+  {{ $rundowns := where site.RegularPages "Section" "rundowns" }}
+  {{ $rundowns = $rundowns.ByDate.Reverse }}
+  {{ if $rundowns }}
+    {{ with index $rundowns 0 }}
+      <article class="featured">
+        <p class="kicker">Latest</p>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p class="meta">{{ partial "date.html" .Date }}</p>
+        {{ with .Summary }}<p class="dek">{{ . }}</p>{{ end }}
+        <p class="more"><a href="{{ .RelPermalink }}">Read the rundown</a></p>
+      </article>
+    {{ end }}
+    {{ if gt (len $rundowns) 1 }}
+      <section class="earlier" aria-labelledby="earlier-heading">
+        <h2 id="earlier-heading">Earlier rundowns</h2>
+        <ul class="rundown-list">
+          {{ range after 1 $rundowns }}
+            <li>
+              {{ partial "date.html" .Date }}
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+              {{ with .Summary }}<span class="item-summary">{{ . }}</span>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  {{ else }}
+    <p>No rundowns yet.</p>
+  {{ end }}
+{{ end }}
