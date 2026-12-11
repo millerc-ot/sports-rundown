@@ -41,7 +41,9 @@ summary: "One-sentence headline for this morning."
 
 ### Sections
 
-Use these headings, in this order. Skip a section with one line ("Nothing this morning.") instead of filling it with a guess. Put each shortcode directly under the score it belongs to.
+Keep each rundown tight: 1–2 short items per section, at most one clip per section, and one source link per item.
+
+Use these headings, in this order. Skip a section with one line ("Nothing this morning.") instead of filling it with a guess. Put the clip directly under the item it belongs to.
 
 ```markdown
 ## Ohio State headline
